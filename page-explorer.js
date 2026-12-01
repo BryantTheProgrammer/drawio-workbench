@@ -81,7 +81,7 @@ Draw.loadPlugin(function (ui) {
         return lookup;
     }
 
-    var GROUP_KEYS = ['group', 'groupId', 'pageGroup', 'groupName'];
+    var GROUP_KEYS = ['pe-section', 'group', 'groupId', 'pageGroup', 'groupName'];
 
     function getPageGroup(page, lookup) {
         var raw = null, source = null, key = null;
@@ -303,7 +303,7 @@ Draw.loadPlugin(function (ui) {
             var info = sectionInfo(tree.order[i]).info;
             if (info) { return info; }
         }
-        return { source: 'prefix' };
+        return { source: 'attr', key: 'pe-section', raw: UNGROUPED, group: UNGROUPED };
     }
 
     // Tag a page as belonging to section `name`, using the same storage as `template`

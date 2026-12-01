@@ -2,7 +2,7 @@
 
 A local, self-hosted copy of [draw.io](https://www.drawio.com/) running in Docker, with:
 
-- **Page Explorer**: a dockable sidebar for navigating, adding, renaming, duplicating, deleting, and drag-and-drop reordering of pages and sections.
+- **Page Explorer**: a dockable sidebar for navigating, adding, renaming, duplicating, deleting, and drag-and-drop reordering of pages and sections. New sections use page metadata, so grouping does not require renaming pages.
 - **Ignition Perspective shape library**: loaded automatically for wireframing.
 - **One-click launcher**: starts Docker and opens draw.io in its own app window.
 
@@ -78,7 +78,7 @@ Double-click `Launch-DrawIO.bat`. It will:
 
 1. Start Docker Desktop if needed and wait for it.
 2. Start the `drawio` container, or build it if it does not exist.
-3. Open draw.io in its own window with the Perspective library loaded.
+3. Open draw.io in a new app window with the Perspective library loaded. The launcher does not pass a diagram filename.
 
 To make a desktop shortcut: right-click `Launch-DrawIO.bat` → **Show more options → Create shortcut**, then move the shortcut to your desktop or pin it.
 
@@ -120,12 +120,13 @@ This loads the plugin only in the current tab. Repeat after reloading or opening
 | Show / hide | **Ctrl+Shift+E**, the **☰ Pages** tab on the left edge, or **Extras → Page Explorer** |
 | Dock left / right / floating | Dock button in the panel header, or **Extras → Page Explorer: Change Dock** |
 | Resize | Drag the panel's inner edge |
+| Organize by section | Drag a page onto a section header; use the folder button to create the first section if there are no sections yet |
 | Organize by phase | Toggle **Group by phase** below the header; pages without a phase appear under **(No phase)** |
 | Filter | Type in the search box to match page names, sections, status, or phase; **Enter** opens the first match |
 | Expand / collapse all | **⊞ / ⊟** in the header |
 | Reset panel layout | **Extras → Page Explorer: Reset Layout** |
 
-Grouping by phase only changes how pages are displayed; it does not change their sections or page order. Turn the toggle off to return to section grouping.
+Section membership is stored separately from page names for newly created sections; existing groups (including `Section / Page` name-based groups) remain supported. Grouping by phase only changes how pages are displayed; it does not change their sections or page order. Turn the toggle off to return to section grouping.
 
 ### Pages
 
@@ -228,6 +229,6 @@ To let teammates use one server instead of running their own:
 
 ## Notes
 
-- **Version pinning:** the `Dockerfile` should use a specific draw.io version instead of `latest`, because the plugin uses draw.io internals that can change. Test before bumping the version.
+- **Draw.io version:** the `Dockerfile` uses the `latest` image tag so rebuilds pull the newest draw.io release. The plugin uses draw.io internals and may need updates if upstream changes.
 - **Licensing:** jgraph describes the public Docker image as intended for testing and evaluation. Check with your manager or IT before relying on it for production use.
 - **Plugin support:** draw.io plugins are unofficial. A draw.io update may require plugin fixes.

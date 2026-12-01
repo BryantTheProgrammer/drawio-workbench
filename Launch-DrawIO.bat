@@ -43,4 +43,4 @@ if not "%LIB_URL%"=="" (
 if defined ENC set "URL=%URL%&clibs=U%ENC%"
 
 REM 5) Open as a standalone app window (no browser tabs/address bar)
-start "" msedge --app="%URL%"
+start "" msedge --new-window --app="%URL%"
