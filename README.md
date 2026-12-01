@@ -78,7 +78,7 @@ Double-click `Launch-DrawIO.bat`. It will:
 
 1. Start Docker Desktop if needed and wait for it.
 2. Start the `drawio` container, or build it if it does not exist.
-3. Open draw.io in a new app window with the Perspective library loaded. The launcher does not pass a diagram filename.
+3. Open draw.io in a new app window with the Perspective library loaded. The launcher does not pass a diagram filename and disables draft recovery, so it won't restore the prior unsaved diagram.
 
 To make a desktop shortcut: right-click `Launch-DrawIO.bat` → **Show more options → Create shortcut**, then move the shortcut to your desktop or pin it.
 

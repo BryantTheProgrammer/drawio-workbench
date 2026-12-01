@@ -36,7 +36,7 @@ if errorlevel 1 (
 )
 
 REM 4) Build the URL (auto-load custom libraries)
-set "URL=http://localhost:%PORT%/?https=0"
+set "URL=http://localhost:%PORT%/?https=0&drafts=0"
 if not "%LIB_URL%"=="" (
     for /f "usebackq delims=" %%i in (`powershell -NoProfile -Command "[uri]::EscapeDataString($env:LIB_URL)"`) do set "ENC=%%i"
 )
