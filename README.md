@@ -126,7 +126,7 @@ This loads the plugin only in the current tab. Repeat after reloading or opening
 | Expand / collapse all | **⊞ / ⊟** in the header |
 | Reset panel layout | **Extras → Page Explorer: Reset Layout** |
 
-Section membership is stored separately from page names for newly created sections; existing groups (including `Section / Page` name-based groups) remain supported. Grouping by phase only changes how pages are displayed; it does not change their sections or page order. Turn the toggle off to return to section grouping.
+Page Explorer sections are saved as metadata in the `.drawio` file, separately from page names; existing groups (including `Section / Page` name-based groups) remain supported. They are Page Explorer organization, not draw.io's native **Page Groups** feature, so the bottom page tabs stay flat and do not show section headings. Grouping by phase only changes how pages are displayed; it does not change their sections or page order. Turn the toggle off to return to section grouping.
 
 ### Pages
 
