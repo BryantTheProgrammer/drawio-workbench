@@ -8,6 +8,9 @@ COPY page-explorer.js /usr/local/tomcat/webapps/draw/plugins/page-explorer.js
 # Custom shape libraries (served at /custom-libs/<file>.xml)
 COPY libraries/ /usr/local/tomcat/webapps/draw/custom-libs/
 
+# Give the installed Edge app a distinct name and draw.io's orange icon.
+COPY drawio-workbench-manifest.json /usr/local/tomcat/webapps/draw/images/manifest.json
+
 # Auto-load the plugin for every user
 COPY loader.js /tmp/pe-loader.js
 RUN cat /tmp/pe-loader.js >> /usr/local/tomcat/webapps/draw/js/PostConfig.js \

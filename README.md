@@ -4,7 +4,7 @@ A local, self-hosted copy of [draw.io](https://www.drawio.com/) running in Docke
 
 - **Page Explorer**: a dockable sidebar for navigating, adding, renaming, duplicating, deleting, and drag-and-drop reordering of pages and sections. New sections use page metadata, so grouping does not require renaming pages.
 - **Ignition Perspective shape library**: loaded automatically for wireframing.
-- **One-click launcher**: starts Docker and opens draw.io in its own app window.
+- **One-click launcher**: starts Docker and opens the installed Edge app with draw.io's orange icon.
 
 > **Note:** Use the browser version this repo serves. The plugin does **not** work in draw.io Desktop, Confluence, or Jira.
 
@@ -18,6 +18,7 @@ A local, self-hosted copy of [draw.io](https://www.drawio.com/) running in Docke
 | `loader.js` | Loads the plugin automatically for every user (added to the image at build time) |
 | `libraries/` | Shape libraries (`.xml`), served at `http://localhost:8080/custom-libs/` |
 | `Dockerfile` | Builds the draw.io image with the plugin and libraries |
+| `drawio-workbench-manifest.json` | Gives the installed Edge app its name, orange icon, and startup settings |
 | `docker-compose.yml` | Runs the container; mounts the plugin and libraries for live edits |
 | `Launch-DrawIO.bat` | One-click launcher for Windows |
 
@@ -78,7 +79,7 @@ Double-click `Launch-DrawIO.bat`. It will:
 
 1. Start Docker Desktop if needed and wait for it.
 2. Start the `drawio` container, or build it if it does not exist.
-3. Open draw.io in a new app window with the Perspective library loaded. The launcher does not pass a diagram filename and disables draft recovery, so it won't restore the prior unsaved diagram.
+3. On the first launch, Edge opens the site in a normal browser window. Choose **Settings and more → Apps → Install this site as an app**. Run the launcher again; it will open the installed **draw.io Workbench** app with the orange draw.io icon. The installed app starts with the Perspective library and disables draft recovery.
 
 To make a desktop shortcut: right-click `Launch-DrawIO.bat` → **Show more options → Create shortcut**, then move the shortcut to your desktop or pin it.
 
@@ -176,17 +177,18 @@ The browser version saves differently from draw.io Desktop. To save directly to 
 |---|---|
 | Edit `page-explorer.js` | Save, then **Ctrl+F5** in draw.io |
 | Add or update a library in `libraries/` | Save, then **Ctrl+F5** |
-| Edit `Dockerfile` or `loader.js` | `docker compose up -d --build`, then **Ctrl+F5** |
+| Edit `Dockerfile`, `loader.js`, or `drawio-workbench-manifest.json` | `docker compose up -d --build`, then **Ctrl+F5** |
 | Change doesn't appear | `docker compose restart`, then **Ctrl+F5** |
 
 ### Adding a shape library
 
 1. In draw.io, save the library as an `.xml` file into `libraries/`.
-2. To auto-load it, add its URL to `LIB_URL` in `Launch-DrawIO.bat`, separated by `;`:
+2. To auto-load it in the installed Edge app, add its URL to `LIB_URL` in `Launch-DrawIO.bat` and update the encoded `clibs` value in `drawio-workbench-manifest.json`'s `start_url` and `file_handlers`:
    ```bat
    set "LIB_URL=http://localhost:%PORT%/custom-libs/ignition-perspective.xml;http://localhost:%PORT%/custom-libs/other.xml"
    ```
-3. Commit the `.xml` file so others get it.
+3. Rebuild with `docker compose up -d --build`, then install/update the Edge app from the site.
+4. Commit the `.xml` file so others get it.
 
 ---
 

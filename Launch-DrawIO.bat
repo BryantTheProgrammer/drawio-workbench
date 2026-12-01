@@ -42,5 +42,13 @@ if not "%LIB_URL%"=="" (
 )
 if defined ENC set "URL=%URL%&clibs=U%ENC%"
 
-REM 5) Open as a standalone app window (no browser tabs/address bar)
-start "" msedge --new-window --app="%URL%"
+REM 5) Launch the installed Edge app, or open Edge for its one-time installation
+set "APP_SHORTCUT="
+for /f "usebackq delims=" %%i in (`powershell -NoProfile -Command "$roots=@((Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'),(Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs')); foreach($root in $roots){if(Test-Path $root){$files=Get-ChildItem -LiteralPath $root -Filter '*draw.io Workbench*.lnk' -Recurse -ErrorAction SilentlyContinue; if($files){$files[0].FullName; break}}}"`) do set "APP_SHORTCUT=%%i"
+
+if defined APP_SHORTCUT (
+    start "" "%APP_SHORTCUT%"
+) else (
+    echo Edge app not installed yet. In Edge, choose Apps ^> Install this site as an app.
+    start "" msedge --new-window "%URL%"
+)
